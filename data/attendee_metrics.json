@@ -1,0 +1,273 @@
+{
+  "source": {
+    "event": "CampusFest 2025",
+    "fictional": true,
+    "eventStart": "2025-04-12",
+    "eventEnd": "2025-04-13",
+    "timezone": "Asia/Kolkata",
+    "workbook": "Attendee Dataset.xlsx",
+    "method": "Deduplicated stable IDs; attendees are distinct external person IDs with a verified admitted check-in during event hours."
+  },
+  "targets": {
+    "registrations": 3200,
+    "visitors": 2200,
+    "budget": 300000,
+    "version": "Attendee revised plan"
+  },
+  "metrics": {
+    "impressions": 1029015,
+    "clicks": 32070,
+    "reportedReach": 666297,
+    "sessions": 24645,
+    "starts": 5548,
+    "spend": 274000,
+    "registrations": 2840,
+    "verifiedVisitors": 2050,
+    "externalPeople": 3625,
+    "deduplicatedActivityRows": 481,
+    "deduplicatedRegistrationRows": 2840,
+    "deduplicatedCheckinRows": 3370,
+    "eligibleVerifiedCheckins": 3250
+  },
+  "campaigns": [
+    {
+      "id": "C01",
+      "name": "Campus Ambassadors",
+      "channel": "ambassadors",
+      "audience": "Students hearing about the event through peer representatives",
+      "objective": "Turn peer conversations into identified interest and completed registrations",
+      "owner": "Meera Iyer",
+      "impressions": 136929,
+      "clicks": 4862,
+      "reportedReach": 89152,
+      "sessions": 3685,
+      "starts": 968,
+      "spend": 42000,
+      "registrations": 520,
+      "attributedVisitors": 390,
+      "registrationGoal": 586,
+      "budgetGoal": 45985
+    },
+    {
+      "id": "C02",
+      "name": "Paid Social",
+      "channel": "paid_social",
+      "audience": "Students discovering the event through paid social content",
+      "objective": "Acquire new interest and test progression from clicks to registration",
+      "owner": "Arjun Verma",
+      "impressions": 325693,
+      "clicks": 6867,
+      "reportedReach": 200922,
+      "sessions": 5282,
+      "starts": 1145,
+      "spend": 93000,
+      "registrations": 680,
+      "attributedVisitors": 340,
+      "registrationGoal": 767,
+      "budgetGoal": 101825
+    },
+    {
+      "id": "C03",
+      "name": "Creator Partners",
+      "channel": "creators",
+      "audience": "Students engaging with creator-led event content",
+      "objective": "Move creator-content engagement toward programme exploration and registration",
+      "owner": "Nisha Rao",
+      "impressions": 209666,
+      "clicks": 5274,
+      "reportedReach": 140926,
+      "sessions": 4066,
+      "starts": 720,
+      "spend": 59000,
+      "registrations": 350,
+      "attributedVisitors": 175,
+      "registrationGoal": 394,
+      "budgetGoal": 64599
+    },
+    {
+      "id": "C04",
+      "name": "College Partnerships",
+      "channel": "college_partners",
+      "audience": "College clubs and groups exploring participation together",
+      "objective": "Help group organizers progress from programme questions to confirmed attendance",
+      "owner": "Meera Iyer",
+      "impressions": 150205,
+      "clicks": 6736,
+      "reportedReach": 98433,
+      "sessions": 5246,
+      "starts": 841,
+      "spend": 31000,
+      "registrations": 450,
+      "attributedVisitors": 385,
+      "registrationGoal": 507,
+      "budgetGoal": 33942
+    },
+    {
+      "id": "C05",
+      "name": "Student Referrals",
+      "channel": "referrals",
+      "audience": "Friends invited by already interested students",
+      "objective": "Convert invited friends while tracking registration completion",
+      "owner": "Dev Malhotra",
+      "impressions": 72438,
+      "clicks": 3453,
+      "reportedReach": 48915,
+      "sessions": 2575,
+      "starts": 679,
+      "spend": 19000,
+      "registrations": 350,
+      "attributedVisitors": 275,
+      "registrationGoal": 394,
+      "budgetGoal": 20803
+    },
+    {
+      "id": "C06",
+      "name": "Organic Search",
+      "channel": "organic",
+      "audience": "People actively searching for event information",
+      "objective": "Help information-seeking visitors find details and complete registration",
+      "owner": "Arjun Verma",
+      "impressions": 68402,
+      "clicks": 2404,
+      "reportedReach": 45091,
+      "sessions": 1893,
+      "starts": 714,
+      "spend": 14000,
+      "registrations": 290,
+      "attributedVisitors": 195,
+      "registrationGoal": 327,
+      "budgetGoal": 15328
+    },
+    {
+      "id": "C07",
+      "name": "Community Groups",
+      "channel": "community",
+      "audience": "Members of student interest and community groups",
+      "objective": "Nurture community interest without over-contacting people who opt out",
+      "owner": "Nisha Rao",
+      "impressions": 65682,
+      "clicks": 2474,
+      "reportedReach": 42858,
+      "sessions": 1898,
+      "starts": 481,
+      "spend": 16000,
+      "registrations": 200,
+      "attributedVisitors": 165,
+      "registrationGoal": 225,
+      "budgetGoal": 17518
+    }
+  ],
+  "weekly": [
+    {
+      "week": "2025-01-20",
+      "impressions": 9827,
+      "clicks": 306,
+      "sessions": 241,
+      "starts": 90,
+      "spend": 5700
+    },
+    {
+      "week": "2025-01-27",
+      "impressions": 38157,
+      "clicks": 1422,
+      "sessions": 1085,
+      "starts": 245,
+      "spend": 21300
+    },
+    {
+      "week": "2025-02-03",
+      "impressions": 64559,
+      "clicks": 2038,
+      "sessions": 1543,
+      "starts": 381,
+      "spend": 21225
+    },
+    {
+      "week": "2025-02-10",
+      "impressions": 97267,
+      "clicks": 3107,
+      "sessions": 2396,
+      "starts": 513,
+      "spend": 25250
+    },
+    {
+      "week": "2025-02-17",
+      "impressions": 107809,
+      "clicks": 3446,
+      "sessions": 2662,
+      "starts": 579,
+      "spend": 28275
+    },
+    {
+      "week": "2025-02-24",
+      "impressions": 103386,
+      "clicks": 3363,
+      "sessions": 2596,
+      "starts": 524,
+      "spend": 33600
+    },
+    {
+      "week": "2025-03-03",
+      "impressions": 105680,
+      "clicks": 3173,
+      "sessions": 2436,
+      "starts": 442,
+      "spend": 37425
+    },
+    {
+      "week": "2025-03-10",
+      "impressions": 103524,
+      "clicks": 2985,
+      "sessions": 2282,
+      "starts": 555,
+      "spend": 20600
+    },
+    {
+      "week": "2025-03-17",
+      "impressions": 107165,
+      "clicks": 3318,
+      "sessions": 2553,
+      "starts": 632,
+      "spend": 26675
+    },
+    {
+      "week": "2025-03-24",
+      "impressions": 107908,
+      "clicks": 3161,
+      "sessions": 2409,
+      "starts": 654,
+      "spend": 20050
+    },
+    {
+      "week": "2025-03-31",
+      "impressions": 108046,
+      "clicks": 3317,
+      "sessions": 2586,
+      "starts": 630,
+      "spend": 12800
+    },
+    {
+      "week": "2025-04-07",
+      "impressions": 75687,
+      "clicks": 2434,
+      "sessions": 1856,
+      "starts": 303,
+      "spend": 23600
+    },
+    {
+      "week": "2025-04-14",
+      "impressions": 0,
+      "clicks": 0,
+      "sessions": 0,
+      "starts": 0,
+      "spend": -2500
+    }
+  ],
+  "notes": [
+    "The supplied workbook describes a fictional 2025 event; all source records are synthetic.",
+    "Reported reach and impressions are platform totals, not deduplicated people.",
+    "Campaign-attributed visitors can overlap and must not be added to reproduce the event-wide unique visitor total.",
+    "Campaign-level target allocations are modelled by historical share because the source has event-level targets only.",
+    "Recorded marketing spend is net posted activity; it is not the same as the approved budget."
+  ]
+}

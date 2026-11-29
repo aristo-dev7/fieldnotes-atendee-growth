@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172720">
+    <meta name="description" content="A practical growth command center for turning college festival interest into verified attendance.">
+    <title>Fieldnotes — Growth command center</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Fieldnotes home">
+          <span class="brand-mark">f.</span>
+          <span><strong>fieldnotes</strong><small>GROWTH DESK / 01</small></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <div class="event-select">
+          <span class="event-monogram">CF</span>
+          <span><strong>CampusFest</strong><small>Bengaluru · planning model</small></span>
+          <span class="select-chevron">⌄</span>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-page="overview"><span class="nav-icon">◫</span>Overview<span class="nav-key">01</span></button>
+          <button class="nav-link" data-page="campaigns"><span class="nav-icon">↗</span>Campaigns<span class="nav-key">02</span></button>
+          <button class="nav-link" data-page="bets"><span class="nav-icon">◎</span>Growth bets<span class="nav-key">03</span></button>
+          <button class="nav-link" data-page="tasks"><span class="nav-icon">☷</span>Team & tasks<span class="task-count" id="nav-task-count">0</span></button>
+          <button class="nav-link" data-page="copilot"><span class="nav-icon">✳</span>Growth analyst<span class="nav-key">05</span></button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note">
+          <span class="pulse-dot"></span>
+          <div><strong>Historical baseline</strong><small>Source records · Apr 2025</small></div>
+        </div>
+        <div class="sidebar-profile">
+          <span class="avatar">A</span>
+          <span><strong>Anish Sarvesh Devasthali</strong><small>Growth owner</small></span>
+          <span class="profile-menu">···</span>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow" id="page-kicker">CAMPUSFEST / ATTENDEE GROWTH</div>
+            <h1 id="page-title">The growth desk</h1>
+          </div>
+          <div class="topbar-actions">
+            <a class="quiet-button" href="slides/strategy.html">Strategy deck <span>↗</span></a>
+            <span class="cycle-pill"><span class="pulse-dot"></span>Historical run · Apr 12–13</span>
+            <button class="icon-button" id="reset-data" title="Reset editable data to the source baseline" aria-label="Reset editable data to source baseline">↺</button>
+          </div>
+        </header>
+
+        <section class="page-section active" id="page-overview">
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="section-label light-label">THE SIGNAL BENEATH THE NOISE</span>
+              <h2>Getting a “yes”<br>is only half the job.</h2>
+              <p>2,840 people registered. 2,050 made it through the gate. The next growth loop starts with the 28-point gap between those two numbers.</p>
+              <button class="text-button light-button" data-go="bets">See the five bets <span>↗</span></button>
+            </div>
+            <div class="hero-graphic" aria-label="Attendance conversion: 72 percent">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="hero-stat"><strong id="hero-show-rate">72%</strong><span>SHOW-UP RATE</span><i>↓ 28% lost after RSVP</i></div>
+              <span class="orbit-label label-top">2,840 RSVP</span><span class="orbit-label label-bottom">2,050 IN THE ROOM</span>
+            </div>
+            <div class="hero-footnote">A real event is not a spreadsheet total.<br>It is a person who crosses the door.</div>
+          </div>
+
+          <div class="section-heading">
+            <div><span class="section-label">LAST CYCLE, BY THE NUMBERS</span><h2>The baseline</h2></div>
+            <button class="quiet-button" id="edit-plan">Edit targets & event actuals <span>↗</span></button>
+          </div>
+          <div class="edit-plan-panel" id="edit-plan-panel" hidden>
+            <div class="panel-topline"><strong>Planning controls</strong><span>Edits save automatically in this browser.</span></div>
+            <div class="control-grid">
+              <label>Registration goal <span class="control-unit">people</span><input type="number" min="0" data-plan="registrationGoal"></label>
+              <label>Attendance goal <span class="control-unit">unique visitors</span><input type="number" min="0" data-plan="visitorGoal"></label>
+              <label>Marketing budget <span class="control-unit">INR</span><input type="number" min="0" step="1000" data-plan="budgetGoal"></label>
+              <label>Verified event visitors <span class="control-unit">actual</span><input type="number" min="0" data-plan="actualVisitors"></label>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card"><div class="kpi-label">VERIFIED VISITORS <span class="kpi-dot green"></span></div><div class="kpi-value" id="kpi-visitors">—</div><div class="kpi-foot"><span id="kpi-visitors-progress" class="progress-label">—</span><span>of attendance goal</span></div><div class="progress-track"><span id="visitor-progress-bar"></span></div></article>
+            <article class="kpi-card"><div class="kpi-label">REGISTRATIONS <span class="kpi-dot coral"></span></div><div class="kpi-value" id="kpi-registrations">—</div><div class="kpi-foot"><span id="kpi-registration-progress" class="progress-label">—</span><span>of registration goal</span></div><div class="progress-track"><span id="registration-progress-bar"></span></div></article>
+            <article class="kpi-card"><div class="kpi-label">SHOW-UP RATE <span class="kpi-dot yellow"></span></div><div class="kpi-value" id="kpi-show-rate">—</div><div class="kpi-foot"><span id="kpi-show-comparison" class="comparison-note">—</span><span>registration → door</span></div><div class="mini-sparkline" id="show-sparkline" aria-hidden="true"></div></article>
+            <article class="kpi-card"><div class="kpi-label">SPEND / VISITOR <span class="kpi-dot blue"></span></div><div class="kpi-value" id="kpi-cost">—</div><div class="kpi-foot"><span id="kpi-spend-total" class="comparison-note">—</span><span>recorded spend</span></div><div class="mini-sparkline blue-spark" id="spend-sparkline" aria-hidden="true"></div></article>
+          </div>
+
+          <div class="content-grid overview-grid">
+            <article class="surface chart-surface">
+              <div class="surface-heading"><div><span class="section-label">THE ACQUISITION CURVE</span><h3>Intent is growing. Attendance is the constraint.</h3></div><span class="chart-period">WEEKLY · SOURCE DATA</span></div>
+              <div class="legend"><span><i class="legend-dot green"></i>Landing sessions</span><span><i class="legend-dot coral"></i>Registration starts</span><span><i class="legend-line"></i>Spend (₹)</span></div>
+              <div id="trend-chart" class="trend-chart" role="img" aria-label="Weekly campaign sessions, starts and spend"></div>
+              <div class="chart-footnote"><span>Sessions → starts: <strong id="session-start-rate">—</strong></span><span>Reported reach is not unique people.</span></div>
+            </article>
+            <article class="surface funnel-surface">
+              <div class="surface-heading"><div><span class="section-label">THE LEAK</span><h3>One funnel. Two fixes.</h3></div><span class="more-mark">···</span></div>
+              <div class="funnel-list" id="funnel-list"></div>
+              <div class="insight-callout"><span class="callout-mark">↗</span><p><strong id="funnel-insight-title">—</strong><br><span id="funnel-insight-copy">—</span></p></div>
+            </article>
+          </div>
+
+          <div class="section-heading campaign-section-heading">
+            <div><span class="section-label">WHERE THE MOMENTUM LIVES</span><h2>Campaign pulse</h2></div>
+            <button class="text-button" data-go="campaigns">All campaigns <span>→</span></button>
+          </div>
+          <div class="campaign-pulse-grid" id="campaign-pulse"></div>
+          <div class="bottom-note"><span class="note-icon">i</span><span><strong>Read the fine print:</strong> historical event and campaign data are fictional and synthetic. Campaign visitor counts are attributed counts; they overlap and do not sum to event-wide unique visitors.</span><button id="open-source-note">Data notes ↗</button></div>
+        </section>
+
+        <section class="page-section" id="page-campaigns">
+          <div class="page-intro"><div><span class="section-label">MEASURE → LEARN → MOVE</span><h2>Campaigns, in the open.</h2><p>Change an actual or planning target. Funnel rates, spend efficiency and the analyst all update from this shared local dataset.</p></div><button class="primary-button" id="add-campaign">＋ Add campaign</button></div>
+          <div class="campaign-summary-strip" id="campaign-summary-strip"></div>
+          <div class="surface table-surface">
+            <div class="table-toolbar"><div><strong>Campaign ledger</strong><span>Historical source metrics · editable planning controls</span></div><span class="data-chip"><i></i> SAVED LOCALLY</span></div>
+            <div class="table-scroll"><table class="campaign-table"><thead><tr><th>CAMPAIGN / AUDIENCE</th><th>OWNER</th><th>REGISTRATIONS<br><small>actual / goal</small></th><th>ATTR. VISITORS<br><small>non-additive</small></th><th>SPEND<br><small>actual / cap</small></th><th>ATTENDEE CAC</th><th>SHOW RATE</th></tr></thead><tbody id="campaign-table-body"></tbody></table></div>
+            <div class="table-caption"><span>✳ Actual values are source data; goals are a proportional planning allocation. You can edit either.</span><span>Campaign attribution is directional, not causal.</span></div>
+          </div>
+          <div class="content-grid two-col-lower">
+            <article class="surface explainer-card"><span class="section-label">A FAIR COMPARISON</span><h3>Don’t reward the loudest channel.</h3><p>Impressions and reported reach can repeat the same person. We rank on registrations, verified attributed visitors and spend per visitor—then ask for a holdout before calling a channel “incremental.”</p><div class="equation"><span>Attributed visitor CAC</span><strong>Campaign spend ÷ attributed verified visitors</strong></div></article>
+            <article class="surface explainer-card owner-card"><span class="section-label">OPERATING RHYTHM</span><h3>Look before you move money.</h3><div class="rhythm-row"><b>MON</b><span>Refresh actuals; reconcile event-level unique check-ins.</span></div><div class="rhythm-row"><b>WED</b><span>Review lead indicators and campaign holdouts.</span></div><div class="rhythm-row"><b>FRI</b><span>Reallocate only after a threshold is crossed.</span></div></article>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-bets">
+          <div class="page-intro"><div><span class="section-label">THE NEXT-CYCLE THESIS</span><h2>Five bets. One honest constraint.</h2><p>Protect the high-intent engine. Spend to earn a verified guest, not a cheap click. Each contribution is a hypothesis, not a causal claim.</p></div><div class="target-card"><span>STRETCH OUTCOME</span><strong>4,000</strong><small>verified visitors · +95% vs. baseline</small></div></div>
+          <div class="model-banner"><span class="model-mark">∑</span><p><strong>Model: 5,000 registrations × 80% show-up = 4,000 verified attendees.</strong><br>At ₹5.2L all-in, blended cost is ₹130 per attendee vs. ₹134 historical. Release the final ₹1L only after leading indicators clear their gates.</p><span class="model-tag">GATED, NOT GUARANTEED</span></div>
+          <div class="bets-list" id="bets-list"></div>
+          <div class="bets-footer"><span>Incremental attendance is an estimated planning contribution.</span><span>Validate with holdouts; prevent overlap with unique campaign codes.</span></div>
+        </section>
+
+        <section class="page-section" id="page-tasks">
+          <div class="page-intro"><div><span class="section-label">IDEAS BECOME OWNERS</span><h2>Team & next actions.</h2><p>A good insight has a name, a deadline, and a way to know if it worked.</p></div><button class="primary-button" id="open-task-form">＋ New action</button></div>
+          <div class="task-overview" id="task-overview"></div>
+          <div class="task-form-wrap" id="task-form-wrap" hidden>
+            <form id="task-form" class="task-form">
+              <label>Action<input name="title" placeholder="What needs to happen?" required maxlength="120"></label>
+              <label>Owner<input name="owner" placeholder="e.g. Meera" required maxlength="48"></label>
+              <label>Due date<input name="due" type="date" required></label>
+              <label>Priority<select name="priority"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+              <button class="primary-button" type="submit">Add to board</button>
+              <button class="quiet-button" type="button" id="cancel-task-form">Cancel</button>
+            </form>
+          </div>
+          <div class="task-board" id="task-board"></div>
+        </section>
+
+        <section class="page-section" id="page-copilot">
+          <div class="copilot-heading"><div><span class="section-label">A GROUNDED GROWTH PARTNER</span><h2>Ask the data, not a magic 8-ball.</h2><p>This local analyst reads the live campaign, budget, target and task data on this page. It will tell you when the evidence runs out.</p></div><span class="analyst-badge"><i></i> DATA CONNECTED</span></div>
+          <div class="copilot-layout">
+            <div class="surface chat-surface">
+              <div class="chat-header"><span class="copilot-avatar">✳</span><div><strong>Fieldnotes analyst</strong><small>Live workspace data · no external API</small></div><button class="quiet-button" id="clear-chat">Clear</button></div>
+              <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+              <div class="suggestion-row"><button data-prompt="What is the biggest bottleneck right now?">Find the bottleneck</button><button data-prompt="Which campaign should I scale?">What should I scale?</button><button data-prompt="How much budget is left?">Budget left?</button><button data-prompt="What can’t this data tell us?">Where is the evidence thin?</button></div>
+              <form class="chat-form" id="chat-form"><label class="sr-only" for="chat-input">Ask about this growth workspace</label><input id="chat-input" autocomplete="off" placeholder="Ask about campaigns, targets, spend, or next steps…"><button type="submit" aria-label="Send message">↑</button></form>
+              <div class="chat-disclaimer">No model or external service is connected. Answers are calculated from the workspace snapshot using transparent rules.</div>
+            </div>
+            <aside class="copilot-aside">
+              <article class="surface analyst-card"><span class="section-label">WHAT IT CAN SEE</span><div class="scope-row"><i>✓</i><span>Campaign spend, funnel and attribution</span></div><div class="scope-row"><i>✓</i><span>Current targets, actuals and task board</span></div><div class="scope-row"><i>✓</i><span>Live edits made in this browser</span></div><div class="scope-row muted-scope"><i>×</i><span>Incrementality, demographics or market size</span></div></article>
+              <article class="surface analyst-card"><span class="section-label">TRY A WORKFLOW</span><p class="workflow-copy">Ask for the biggest bottleneck → ask which campaign can help → ask the analyst to create a follow-up action. Nothing is added until you confirm.</p><button class="text-button" id="start-workflow">Start the workflow <span>↗</span></button></article>
+              <article class="source-card"><span>THE BASELINE</span><strong id="analyst-source-count">—</strong><small>deduplicated campaign and event records</small><a href="#source-notes" id="source-link">How this was calculated ↗</a></article>
+            </aside>
+          </div>
+        </section>
+        <footer class="app-footer"><span>FIELDNOTES / BUILT FOR THE WORK BETWEEN THE SLIDES</span><span>Source: synthetic CampusFest 2025 attendee workbook · INR</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog id="source-dialog">
+      <div class="dialog-heading"><div><span class="section-label">PROVENANCE, NOT POLISH</span><h2>What this dataset can say.</h2></div><button class="icon-button" id="close-source" aria-label="Close data notes">×</button></div>
+      <p>The source workbook is synthetic. We remove exact import retries using stable IDs; registrations are distinct registration IDs. “Verified visitor” means a distinct external person ID with at least one verified, admitted check-in during event hours.</p>
+      <ul><li>Event-level visitors: <strong id="source-visitor-count">—</strong> unique people; 3,250 qualifying check-in records.</li><li>Source activity: <strong id="source-activity-count">—</strong> deduplicated daily campaign records.</li><li>Campaign-attributed visitor counts overlap and do not sum to the event-level total.</li><li>Reported reach is summed platform reporting and is not unique reach.</li><li>The workbook does not establish causal lift, attendee demographics, or market size.</li><li>Campaign-level targets are allocated proportionally from the event target; they are planning assumptions.</li></ul>
+      <button class="primary-button" id="close-source-cta">Got it</button>
+    </dialog>
+    <dialog id="campaign-dialog">
+      <form id="campaign-form">
+        <div class="dialog-heading"><div><span class="section-label">ADD TO THE LEDGER</span><h2>A new campaign.</h2></div><button class="icon-button" id="close-campaign" type="button" aria-label="Close form">×</button></div>
+        <div class="campaign-form-grid">
+          <label>Campaign name<input name="name" required maxlength="70" placeholder="e.g. Alumni campus circles"></label>
+          <label>Owner<input name="owner" required maxlength="48" placeholder="Name"></label>
+          <label>Channel<select name="channel"><option>campus ambassadors</option><option>college partnerships</option><option>student referrals</option><option>paid social</option><option>creator partners</option><option>organic</option><option>community</option><option>other</option></select></label>
+          <label>Audience<input name="audience" maxlength="100" placeholder="Who is this for?"></label>
+          <label>Registration goal<input name="registrationGoal" type="number" min="0" value="0" required></label>
+          <label>Budget cap (INR)<input name="budgetGoal" type="number" min="0" step="1000" value="0" required></label>
+        </div>
+        <div class="dialog-actions"><button class="quiet-button" id="cancel-campaign" type="button">Cancel</button><button class="primary-button" type="submit">Add campaign</button></div>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
